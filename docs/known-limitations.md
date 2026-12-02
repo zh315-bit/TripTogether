@@ -34,6 +34,10 @@ a claim that the service is production secure or feature complete.
   request-size policy, abuse infrastructure or load testing.
   Argon2 work requires resource limits before public exposure.
 - CORS is browser policy, not authentication or a network access firewall.
+- On Render, the API must run with `UVICORN_TIMEOUT_KEEP_ALIVE` above the
+  proxy's connection reuse window (75 s is used). With uvicorn's 5 s default
+  about a third of requests waited ~20 s before reaching the app, and the web
+  client's 10 s timeout reported them as timeouts.
   Native clients/non-browser tools can send requests without an Origin header.
 - Public `/docs`, `/openapi.json`, `/redoc`, `/health`, `/ready` remain enabled.
   HTTPS, proxy trust, network exposure and restricted DB credentials are

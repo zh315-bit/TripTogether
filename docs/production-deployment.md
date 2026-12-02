@@ -40,7 +40,8 @@ trips, memberships, itineraries, expenses, balances, and settlements.
    ```
 
    Render supplies `PORT`; do not add `--reload` or replace it with a fixed
-   production port.
+   production port. Keep-alive is set with an environment value instead of a
+   flag (step 5), so the start command never has to change.
 5. Add the following backend environment values in Render's secret/config UI:
 
    | Name | Value | Secret |
@@ -54,6 +55,7 @@ trips, memberships, itineraries, expenses, balances, and settlements.
    | `RATE_LIMIT_LOGIN` / `RATE_LIMIT_REGISTER` | optional; `10/60` and `5/60` by default, `off` to disable | No |
    | `TRUST_PROXY_HEADERS` | optional; default `1` in production so `X-Forwarded-For` names the client | No |
    | `LOG_FORMAT` | optional; `json` (default in production) or `text` | No |
+   | `UVICORN_TIMEOUT_KEEP_ALIVE` | `75`. uvicorn's default of 5 s is shorter than Render's proxy keeps upstream connections, so some requests stall about 20 s before reaching the app | No |
    | `REALTIME_BACKEND` | optional; `memory` (default, one instance) or `postgres` (LISTEN/NOTIFY relay for several instances; holds one open connection per instance) | No |
    | `MAIL_BACKEND` + `SMTP_*` | `smtp` with host, port, credentials and sender to enable password reset; without it the route answers 503 and everything else works | Password: Yes |
    | `PASSWORD_RESET_URL` | optional; defaults to the first CORS origin plus `/reset-password?token={token}` | No |
