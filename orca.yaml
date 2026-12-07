@@ -1,0 +1,13 @@
+# Orca workspace config: https://orca.dev/docs/model/orca-yaml
+# Every new Orca worktree runs `setup` before the agent starts.
+scripts:
+  setup: |
+    set -e
+    python3 -m venv .venv
+    .venv/bin/python -m pip install -q -r backend/requirements.txt
+    cd frontend && npm ci --no-audit --no-fund
+setupAgentStartupPolicy: wait-for-setup
+defaultTabs:
+  - title: Agent
+  - title: Git status
+    command: git status --short
